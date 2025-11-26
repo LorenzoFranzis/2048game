@@ -18,13 +18,14 @@ void D(int (*board)[4]);
 int score = 0;
 
 bool checkWin(int (*board)[4]);
+bool checkLose(int (*board)[4]);
 
 int main() {
     int board[4][4] = {
-        {0, 0, 0, 0},
-        {0, 0, 0, 0},
-        {0, 0, 0, 0},
-        {0, 0, 0, 0}
+        {2, 4, 2, 4},
+        {4, 2, 4, 2},
+        {2, 4, 2, 4},
+        {4, 2, 4, 2}
     };
     int (*pboard)[4] = board;
 
@@ -37,8 +38,8 @@ int main() {
     std::string (*pboardOutput)[4] = boardOutput;
     srand(time(NULL));
 
-    addNumber(board);
-    addNumber(board);
+    //addNumber(board);
+    //addNumber(board);
 
     bool quit = false;
 	char userInput = ' ';
@@ -70,6 +71,10 @@ int main() {
 
         if(checkWin(pboard)){
             std::cout << "\nYOU WIN!!! congrats fo achieving a 2048";
+            quit = true;
+        }
+        if(checkLose(pboard)){
+            std::cout << "\nyuo die :(";
             quit = true;
         }
     }
@@ -321,4 +326,25 @@ void addNumber(int (*board)[4]){
             placed = true;
         }
     }
+}
+//-------------------------------------------------------------------------------------------------------------------------
+bool checkLose(int (*board)[4])
+{
+    for (int i = 0; i < 4; i++)
+    {
+        for (int j = 0; j < 4; j++)
+        {
+            if (board[i, j] == 0){
+                return false;
+            }    
+            if (j < 3 && board[i, j + 1] == board[i, j]){
+                return false;
+            }
+            if (i < 3 && board[i + 1, j] == board[i, j]){
+                return false;
+            }
+        }
+    }
+
+    return true;
 }
